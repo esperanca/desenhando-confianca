@@ -252,13 +252,14 @@ function groupByDay(commits) {
 
 module.exports = function () {
   ensureGitHistory();
-  const raw = git("log -14 --format='%H|%cI|%an|%s' -- src .eleventy.js README.md");
+  const raw = git("log --format='%H|%cI|%an|%s' -- src .eleventy.js README.md");
   const commits = raw
     ? raw
         .split('\n')
         .map(parseLine)
         .filter(Boolean)
         .filter((commit) => metadata.has(commit.hash))
+        .slice(0, 14)
         .map((commit) => {
           const meta = metadata.get(commit.hash);
           return {
