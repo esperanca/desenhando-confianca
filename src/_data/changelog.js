@@ -15,9 +15,20 @@ const pages = {
   memoria: {label: 'Tipos de memória', url: '/notas/tipos-de-memoria/'},
   notas: {label: 'Notas', url: '/notas/'},
   home: {label: 'Home', url: '/'},
+  sumario: {label: 'Sumário', url: '/sumario/'},
 };
 
 const metadata = new Map([
+  ['da8e930a7899506a03d98056ae31ca5d706e1743', {
+    label: 'Nova home com o tesseract dos quatro critérios e página própria para o sumário.',
+    kinds: ['design', 'navegação'],
+    targets: [pages.home, pages.sumario, {label: 'Cabeçalho'}, {label: 'Rodapé'}],
+  }],
+  ['a2162abf593a7e6eb19f33041b1d00ca3c092df8', {
+    label: 'Log global da home volta a aparecer.',
+    kinds: ['técnica'],
+    targets: [pages.home],
+  }],
   ['fa62a5a24c540ed9ceebfa33ec2551f81432ef64', {
     label: 'Timestamp do build exibido no rodapé.',
     kinds: ['técnica'],
@@ -252,13 +263,14 @@ function groupByDay(commits) {
 
 module.exports = function () {
   ensureGitHistory();
-  const raw = git("log -14 --format='%H|%cI|%an|%s' -- src .eleventy.js README.md");
+  const raw = git("log --format='%H|%cI|%an|%s' -- src .eleventy.js README.md");
   const commits = raw
     ? raw
         .split('\n')
         .map(parseLine)
         .filter(Boolean)
         .filter((commit) => metadata.has(commit.hash))
+        .slice(0, 14)
         .map((commit) => {
           const meta = metadata.get(commit.hash);
           return {

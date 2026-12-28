@@ -2,18 +2,139 @@
 title: Desenhando Confiança
 metaTitle: Desenhando Confiança — Para entender e projetar agentes e interfaces generativas confiáveis
 metaDesc: Para entender e projetar agentes e interfaces generativas confiáveis.
+bodyClass: home-page
 ---
 
 {% extends "layouts/base.njk" %}
 
+{% macro state(chapter) %}{% if chapter %}{{ chapter.data.status }}{% else %}pending{% endif %}{% endmacro %}
+{% macro stateLabel(chapter) %}{% if chapter %}{{ chapter.data.status | statusLabel }}{% else %}Em breve{% endif %}{% endmacro %}
+
+{% macro stateGroup(title, items, chapters) %}
+<div class="book-state__group">
+  <h3>{{ title }}</h3>
+  <ul>
+    {% for item in items %}
+    {%- set chapter = chapters | findByUrl(item.url) %}
+    <li class="book-state__item book-state__item--{{ state(chapter) }}" title="{{ item.title }}: {{ stateLabel(chapter) | lower }}"><span class="visually-hidden">{{ item.title }}: {{ stateLabel(chapter) | lower }}</span></li>
+    {% endfor %}
+  </ul>
+</div>
+{% endmacro %}
+
+{% block head %}
+    <script>
+      /* PRÉVIA: ?fundo=bege, ?fundo=azul ou ?fundo=cinza compara as opções de fundo. Remover quando a cor for escolhida. */
+      (function () {
+        var fundo = new URLSearchParams(location.search).get('fundo');
+        if (['azul', 'cinza'].indexOf(fundo) !== -1) document.documentElement.setAttribute('data-fundo', fundo);
+      })();
+    </script>
+{% endblock %}
+
 {% block content %}
 <main id="main-content" tabindex="-1" class="home">
-  <div class="reading-shell">
-    <h1>Desenhando Confiança</h1>
-    <p class="home__lede">Para entender e projetar agentes e interfaces generativas confiáveis</p>
-    {% include "partials/sumario-livro.njk" %}
-    {% include "partials/notas-livro.njk" %}
+  <div class="wrapper criteria">
+    <div class="criteria__figure">
+      {% tesseract "all", true %}
+      <button type="button" class="criteria__toggle" data-tesseract-toggle aria-label="Pausar a rotação do tesseract" hidden>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+          <path class="criteria__toggle-pause" d="M9 6v12M15 6v12" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path class="criteria__toggle-play" d="M8 5l11 7-11 7z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+
+    <section class="criteria__step criteria__step--hero" data-step="all" aria-labelledby="titulo">
+      <div class="criteria__text">
+        <div class="criteria__mini">{% tesseract "all" %}</div>
+        <p class="eyebrow">Livro aberto · em construção</p>
+        <h1 id="titulo">Desenhando Confiança</h1>
+        <p class="home__lede">Para entender e projetar agentes e interfaces generativas confiáveis</p>
+        <p class="criteria__summary">Quatro critérios, como as faces de um tesseract: cada um tem a sua cor, todos dividem as mesmas arestas, e nenhum se sustenta sozinho.</p>
+        <p class="home__actions">
+          <a class="button" href="/livro/introducao/">Começar pela introdução</a>
+          <a class="button button--outline" href="/sumario/">Ver o sumário</a>
+        </p>
+        <p class="criteria__authors"><a href="/autores/">Daniel Souza e colaboradores</a></p>
+      </div>
+    </section>
+
+    {% for criterion in criterios %}
+    {%- set chapter = collections.chapters | findByUrl(criterion.url) %}
+    <section class="criteria__step" id="{{ criterion.id }}" data-step="{{ loop.index0 }}" aria-labelledby="criterio-{{ criterion.id }}">
+      <div class="criteria__text">
+        <div class="criteria__mini">{% tesseract loop.index0 %}</div>
+        <p class="criteria__meta">
+          <span class="criteria__swatch criteria__swatch--{{ loop.index0 }}" aria-hidden="true"></span>
+          <span class="eyebrow">Parte I · Critério {{ loop.index }} de {{ criterios.length }}</span>
+          <span class="status-tag status-tag--{{ state(chapter) }}">{{ stateLabel(chapter) }}</span>
+        </p>
+        <h2 id="criterio-{{ criterion.id }}">{{ criterion.title }}</h2>
+        <p class="criteria__question">{{ criterion.question }}</p>
+        {% if chapter %}
+        <p class="criteria__summary">{{ chapter.data.summary }}</p>
+        <p><a class="button" href="{{ chapter.url }}">Ler o capítulo<span class="visually-hidden"> {{ criterion.title }}</span></a></p>
+        {% else %}
+        <p><a class="button button--outline" href="/sumario/">Ver no sumário<span class="visually-hidden">: {{ criterion.title }}</span></a></p>
+        {% endif %}
+      </div>
+    </section>
+    {% endfor %}
+  </div>
+
+  <section class="wrapper home__section" aria-labelledby="o-livro-agora">
+    <div class="home__section-head">
+      <h2 id="o-livro-agora">O livro, agora</h2>
+      <a href="/sumario/">Sumário completo</a>
+    </div>
+    <div class="book-state">
+      {{ stateGroup('Abertura', sumario.intro, collections.chapters) }}
+      {% for part in sumario.parts %}{{ stateGroup(part.title, part.items, collections.chapters) }}{% endfor %}
+    </div>
+    {%- set counts = sumario | chapterStates(collections.chapters) %}
+    <ul class="book-state__legend">
+      <li><span class="book-state__item book-state__item--published" aria-hidden="true"></span>{{ counts.published }} publicado{% if counts.published != 1 %}s{% endif %}</li>
+      <li><span class="book-state__item book-state__item--review" aria-hidden="true"></span>{{ counts.review }} em revisão</li>
+      <li><span class="book-state__item book-state__item--pending" aria-hidden="true"></span>{{ counts.pending }} em breve</li>
+    </ul>
+  </section>
+
+  <section class="wrapper home__section" aria-labelledby="por-onde-comecar">
+    <h2 id="por-onde-comecar">Por onde começar</h2>
+    <ul class="start-list">
+      {% for url in ['/livro/introducao/', '/livro/prefacio/', '/livro/transparencia/'] %}
+      {%- set chapter = collections.chapters | findByUrl(url) %}
+      {%- set position = url | bookPosition(sumario) %}
+      {% if chapter %}
+      <li>
+        <a class="start-list__link" href="{{ chapter.url }}">
+          <span class="eyebrow">{% if position %}{{ position.part }} · Capítulo {{ position.chapter }}{% else %}Abertura{% endif %} · {{ chapter.data.status | statusLabel }}</span>
+          <span class="start-list__title">{{ chapter.data.title }}</span>
+          <span class="start-list__summary">{{ chapter.data.summary }}</span>
+        </a>
+      </li>
+      {% endif %}
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="wrapper home__section" aria-labelledby="notas-e-links-complementares">
+    <div class="home__section-head">
+      <h2 id="notas-e-links-complementares">Notas e links complementares</h2>
+      <a href="/notas/">Todas as notas</a>
+    </div>
+    <ul class="content-list home__notes">
+      {% for note in collections.notes %}
+      <li><a href="{{ note.url }}">{{ note.data.title }}</a><p>{{ note.data.summary }}</p></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <div class="wrapper home__section">
     {% include "partials/changelog.njk" %}
   </div>
 </main>
 {% endblock %}
+
+{% block foot %}<script src="/assets/tesseract.js" defer></script>{% endblock %}

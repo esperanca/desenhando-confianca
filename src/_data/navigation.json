@@ -1,6 +1,11 @@
 {
   "items": [
     {
+      "text": "sumário",
+      "url": "/sumario/",
+      "external": false
+    },
+    {
       "text": "notas",
       "url": "/notas/",
       "external": false

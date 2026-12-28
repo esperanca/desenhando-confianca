@@ -1,0 +1,19 @@
+---
+title: Sumário
+metaTitle: Sumário — Desenhando Confiança
+metaDesc: Sumário completo de Desenhando Confiança, com os capítulos disponíveis e os que ainda serão publicados.
+permalink: /sumario/
+---
+
+{% extends "layouts/base.njk" %}
+
+{% block content %}
+<main id="main-content" tabindex="-1">
+  <div class="reading-shell">
+    <h1>Sumário</h1>
+    <p class="lede">Os capítulos com link já podem ser lidos. Os demais entram conforme forem escritos.</p>
+    {% include "partials/sumario-livro.njk" %}
+    {% include "partials/notas-livro.njk" %}
+  </div>
+</main>
+{% endblock %}

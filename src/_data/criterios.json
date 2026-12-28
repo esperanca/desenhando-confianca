@@ -1,0 +1,6 @@
+[
+  {"title": "Transparência", "url": "/livro/transparencia/", "id": "transparencia", "question": "Consigo perceber o que está acontecendo?"},
+  {"title": "Explicabilidade", "url": "/livro/explicabilidade/", "id": "explicabilidade", "question": "Consigo entender por que isso aconteceu?"},
+  {"title": "Verificabilidade", "url": "/livro/verificabilidade/", "id": "verificabilidade", "question": "Consigo examinar o que sustenta uma afirmação, decisão ou ação?"},
+  {"title": "Compreensibilidade", "url": "/livro/compreensibilidade/", "id": "compreensibilidade", "question": "Consigo entender as regras, limites e consequências do sistema?"}
+]
