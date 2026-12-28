@@ -32,6 +32,16 @@ function bookNeighbors(url, sumario) {
   return {previous: items[index - 1] || null, next: items[index + 1] || null};
 }
 
+// Quantos capítulos (abertura e partes, sem as seções adicionais) estão em cada estado editorial.
+function chapterStates(sumario, chapters) {
+  const counts = {published: 0, review: 0, pending: 0};
+  flattenSumario({...sumario, additional: null}).forEach((item) => {
+    const chapter = (chapters || []).find((entry) => entry.url === item.url);
+    counts[chapter ? chapter.data.status : 'pending'] += 1;
+  });
+  return counts;
+}
+
 // Tempo de leitura em minutos, a 200 palavras por minuto, a partir do HTML renderizado.
 function readingTime(html) {
   const text = String(html || '')
@@ -48,4 +58,4 @@ function latestRelease(changes) {
   return released ? released.release : '';
 }
 
-module.exports = {flattenSumario, bookPosition, bookNeighbors, readingTime, latestRelease};
+module.exports = {flattenSumario, bookPosition, bookNeighbors, chapterStates, readingTime, latestRelease};

@@ -8,12 +8,13 @@ Este repositório é mantido com apoio de agentes. Antes de editar, leia este ar
 
 Arquitetura editorial atual:
 
-- Home `/`: capa, sumário público, notas públicas e log global.
+- Home `/`: capa com o tesseract dos quatro critérios, estado do livro, por onde começar, notas públicas e log global.
+- `/sumario/`: sumário público completo.
 - `/sobre-o-livro/`: apresentação única do livro.
 - `/design/`: referência pública central de design editorial e visual.
 - `/autores/`: autores e colaboradores.
 - `/notas/`: índice público de notas complementares.
-- `/livro/.../`: capítulos. Não recrie `/livro/` como página índice; o sumário vive na home.
+- `/livro/.../`: capítulos. Não recrie `/livro/` como página índice; o sumário vive em `/sumario/`.
 
 ## Rotina padrão
 
@@ -152,7 +153,7 @@ Páginas citadas no log global devem apontar para páginas públicas existentes.
 
 ## Regras editoriais importantes
 
-- `/livro/` não deve existir como página índice. O sumário está na home.
+- `/livro/` não deve existir como página índice. O sumário está em `/sumario/`.
 - Links para capítulos como `/livro/introducao/`, `/livro/prefacio/` e `/livro/verificabilidade/` são válidos.
 - `/sobre-o-livro/` é a apresentação principal do livro.
 - Mantenha seções curtas de `Design` e `Autores` em `/sobre-o-livro/`.

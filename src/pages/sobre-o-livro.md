@@ -30,7 +30,7 @@ Consigo entender as regras, limites e consequências do sistema?
 
 ## Comece a ler
 
-O sumário completo está na [página inicial](/). Se preferir começar pelo texto, leia primeiro a [Introdução](/livro/introducao/) ou o [Prefácio](/livro/prefacio/).
+O livro completo está no [sumário](/sumario/). Se preferir começar pelo texto, leia primeiro a [Introdução](/livro/introducao/) ou o [Prefácio](/livro/prefacio/).
 
 ## Design
 

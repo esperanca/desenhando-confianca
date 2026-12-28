@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {bookPosition, bookNeighbors, readingTime, latestRelease} = require('../src/plugins/book-structure');
+const {bookPosition, bookNeighbors, chapterStates, readingTime, latestRelease} = require('../src/plugins/book-structure');
 
 const sumario = {
   intro: [{title: 'Introdução', url: '/livro/introducao/'}],
@@ -43,4 +43,13 @@ test('devolve a versão mais recente já lançada', () => {
   assert.equal(latestRelease({commits: [{release: ''}]}), '');
   assert.equal(latestRelease({commits: [{release: 'Ainda não lançada'}, {release: 'v0.6.1'}]}), 'v0.6.1');
   assert.equal(latestRelease(null), '');
+});
+
+test('conta os capítulos por estado, sem as seções adicionais', () => {
+  const chapters = [
+    {url: '/livro/introducao/', data: {status: 'review'}},
+    {url: '/livro/a/', data: {status: 'published'}},
+    {url: '/livro/glossario/', data: {status: 'published'}},
+  ];
+  assert.deepEqual(chapterStates(sumario, chapters), {published: 1, review: 1, pending: 2});
 });
